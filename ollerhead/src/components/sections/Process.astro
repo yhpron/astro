@@ -1,0 +1,33 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const steps = [
+  ['Request a quote', 'Tell us the location and what you need surveyed.'],
+  ['Site visit', 'We confirm scope, access and timing, including fly-in sites.'],
+  ['Survey', 'Field crews collect data with GNSS, total station, lidar or drone.'],
+  ['Deliverables', 'Signed plans, reports and files in the formats you need.'],
+];
+---
+<section id="about" class="page-section" aria-labelledby="process-title">
+  <div class="container">
+    <SectionHeading id="process-title" label="Process" title="How it works" />
+    <ol class="four-column" role="list">
+      {steps.map(([title, text], index) => (
+        <li>
+          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  section { background: var(--navy); color: var(--white); --heading-label: var(--amber); }
+  ol { list-style: none; padding: 0; margin: 0; gap: 1.75rem; }
+  li { border-top: 3px solid var(--amber); padding-top: 1.125rem; }
+  span { font: 500 0.875rem var(--font-mono); color: var(--amber); }
+  h3 { margin: var(--space-2) 0; font-size: 1.25rem; font-weight: 600; }
+  p { font-size: var(--type-control); color: var(--on-navy); }
+</style>

@@ -1,0 +1,109 @@
+---
+import { site } from '../../data/site';
+import { affiliations, groups, lidar } from '../../data/surveys';
+import BrandMark from '../ui/BrandMark.astro';
+
+const columns = [
+  {
+    title: 'Services',
+    links: [
+      groups[0].services[0], groups[1].services[0], groups[2].services[0], lidar,
+      { name: 'All services', href: '#services' },
+    ],
+  },
+  {
+    title: 'Industries',
+    links: groups.map(group => ({ name: group.industry, href: '#services-' + group.id })),
+  },
+  {
+    title: 'Company',
+    links: [
+      { name: 'About Us', href: 'https://ollerhead.ca/about-us/' },
+      { name: 'Projects', href: '#projects' },
+      { name: 'How it works', href: '#about' },
+      { name: 'Contact Us', href: '#contact' },
+    ],
+  },
+  {
+    title: 'Get started',
+    links: [
+      { name: 'Request a Quote', href: site.quoteHref },
+      { name: 'Call ' + site.phone, href: site.phoneHref },
+      { name: 'Email ' + site.email, href: 'mailto:' + site.email },
+    ],
+  },
+];
+---
+<footer>
+  <div class="container">
+    <div class="columns">
+      <div class="company">
+        <BrandMark />
+        <address>
+          17 Coronation Drive<br />Yellowknife NT X1A 0G4
+          <a href={site.phoneHref}>{site.phone}</a>
+          <a href={'mailto:' + site.email}>{site.email}</a>
+        </address>
+        <p>100% Northern-owned · Incorporated 1996</p>
+      </div>
+      {columns.map(({ title, links }) => (
+        <div>
+          <h2>{title}</h2>
+          <ul role="list">
+            {links.map(link => <li><a href={link.href}>{link.name}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <ul class="affiliations" aria-label="Affiliations" role="list">
+      {affiliations.map(name => <li>{name}</li>)}
+    </ul>
+    <div class="legal">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    --color-focus: var(--amber);
+    background: var(--navy);
+    color: var(--on-navy);
+    padding-block: 4rem 1.75rem;
+    font-size: var(--type-control);
+    overflow-wrap: anywhere;
+  }
+  .columns { display: grid; gap: var(--space-8); }
+  .company { color: var(--white); }
+  address { font-style: normal; color: var(--on-navy); margin-top: var(--space-4); }
+  address a { display: block; margin-top: var(--space-2); width: fit-content; }
+  address a:first-of-type { font-family: var(--font-mono); }
+  p { color: var(--legal-text); font-size: 0.8125rem; margin-top: var(--space-2); }
+  h2 {
+    text-transform: uppercase;
+    color: var(--amber);
+    font: 500 var(--type-label) var(--font-mono);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-3);
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--white); text-decoration: underline; }
+  ul { display: grid; gap: var(--space-2); padding: 0; margin: 0; list-style: none; }
+  .affiliations, .legal { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--type-label); }
+  .affiliations { margin: var(--space-10) 0 var(--space-6); }
+  .affiliations li { border: 1px solid var(--ink); border-radius: 3px; padding: 5px 10px; }
+  .legal {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.125rem;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    color: var(--legal-text);
+  }
+  @media (width > 760px) {
+    .columns { grid-template-columns: 1fr 1fr; }
+  }
+  @media (width > 1100px) {
+    .columns { grid-template-columns: 1.4fr repeat(4, 1fr); }
+  }
+</style>

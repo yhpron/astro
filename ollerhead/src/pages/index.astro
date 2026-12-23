@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Affiliations from '../components/sections/Affiliations.astro';
+import Services from '../components/sections/Services.astro';
+import Industries from '../components/sections/Industries.astro';
+import FeaturedProjects from '../components/sections/FeaturedProjects.astro';
+import Process from '../components/sections/Process.astro';
+import Faq from '../components/sections/Faq.astro';
+import ContactBand from '../components/sections/ContactBand.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title={site.name + ' | Land Surveyors & Engineers in Yellowknife'}
+  description="Explore land surveying and engineering services in Yellowknife, the Northwest Territories and Nunavut. Contact Ollerhead & Associates Ltd. for a quote."
+>
+  <Hero />
+  <Affiliations />
+  <Services />
+  <Industries />
+  <FeaturedProjects />
+  <Process />
+  <Faq />
+  <ContactBand />
+</BaseLayout>

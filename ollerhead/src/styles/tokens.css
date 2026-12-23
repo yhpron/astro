@@ -1,0 +1,71 @@
+:root {
+  --navy: #13243a;
+  --navy-secondary: #1d3552;
+  --glacier: #1d5d8f;
+  --amber: #e8a33d;
+  --amber-hover: #f0b65c;
+  --amber-dark: #c7861f;
+  --ink: #33465c;
+  --muted: #4a5a6e;
+  --ice: #e8f1f7;
+  --mist: #f4f7fa;
+  --line: #d5dee6;
+  --white: #fff;
+  --on-navy: #cddceb;
+  --hero-text: #dce7f0;
+  --legal-text: #9fb0c0;
+  --photo-navy: #2a4a6b;
+  --photo-teal: #2d6a7a;
+  --point-light: #9cc7e3;
+  --point-blue: #1f6fb2;
+
+  --color-text: var(--navy);
+  --color-surface: var(--white);
+  --color-link: var(--glacier);
+  --color-focus: var(--glacier);
+  --color-action: var(--amber);
+
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --type-hero: clamp(2.125rem, 4.6vw, 3.5rem);
+  --type-section: clamp(1.625rem, 3vw, 2.25rem);
+  --type-control: 0.9375rem;
+  --type-label: 0.75rem;
+  --leading-body: 1.55;
+  --leading-heading: 1.15;
+
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-22: 5.5rem;
+
+  --container: 82rem;
+  --gutter: var(--space-4);
+  --section-space: var(--space-14);
+  --grid-gap: var(--space-6);
+  --header-row: 4rem;
+  --action-bar: calc(4.25rem + 1px + env(safe-area-inset-bottom));
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --radius-callout: 8px;
+  --transition-fast: 150ms;
+}
+
+@media (width > 760px) {
+  :root {
+    --gutter: var(--space-8);
+    --section-space: var(--space-22);
+    --header-row: 5.25rem;
+    --action-bar: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition-fast: 0s; }
+}

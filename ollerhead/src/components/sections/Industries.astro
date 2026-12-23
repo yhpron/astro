@@ -1,0 +1,26 @@
+---
+import { groups } from '../../data/surveys';
+import SectionHeading from '../ui/SectionHeading.astro';
+import MediaCard from '../ui/MediaCard.astro';
+---
+
+<section id="industries" class="page-section" aria-labelledby="industries-title">
+  <div class="container">
+    <SectionHeading id="industries-title" label="Industries" title="Who we serve" />
+    <div class="four-column">
+      {groups.map(group => (
+        <MediaCard
+          title={group.industry}
+          description={group.summary}
+          photo={'Photo · ' + group.photo}
+          tone={group.tone}
+          link={{ href: '#services-' + group.id, label: group.action }}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #industries { background: var(--ice); }
+</style>

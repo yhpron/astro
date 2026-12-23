@@ -1,0 +1,82 @@
+@import './tokens.css';
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-block: calc(var(--header-row) + var(--space-4)) calc(var(--action-bar) + var(--space-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  padding-block-end: var(--action-bar);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 1rem/var(--leading-body) var(--font-body);
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: var(--leading-heading); }
+h2 { font-size: var(--type-section); }
+a { color: var(--color-link); text-underline-offset: 0.2em; }
+::selection { background: var(--amber); color: var(--navy); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: fixed;
+  inset: var(--space-2) auto auto var(--space-2);
+  z-index: 50;
+  padding: var(--space-3) var(--space-4);
+  background: var(--white);
+  font-weight: 600;
+}
+
+.skip-link:not(:focus) { transform: translateY(-150%); }
+
+.page-section { padding-block: var(--section-space); }
+
+.four-column {
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (width > 760px) {
+  .four-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width > 1100px) {
+  .four-column { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.text-link {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--amber);
+}
+
+.text-link:hover { color: var(--navy); }

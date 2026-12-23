@@ -1,0 +1,25 @@
+---
+import { projects } from '../../data/surveys';
+import SectionHeading from '../ui/SectionHeading.astro';
+import MediaCard from '../ui/MediaCard.astro';
+import LidarPreview from './LidarPreview.astro';
+---
+
+<section id="projects" class="page-section" aria-labelledby="projects-title">
+  <div class="container">
+    <SectionHeading id="projects-title" label="Proof of work" title="Featured projects">
+      <a class="text-link" href="#project-list">See all projects <span aria-hidden="true">→</span></a>
+    </SectionHeading>
+    <div class="projects" id="project-list" tabindex="-1">
+      {projects.map(project => <MediaCard {...project} photo="Project photo" />)}
+    </div>
+    <LidarPreview />
+  </div>
+</section>
+
+<style>
+  .projects { display: grid; gap: var(--grid-gap); }
+  @media (width > 760px) {
+    .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

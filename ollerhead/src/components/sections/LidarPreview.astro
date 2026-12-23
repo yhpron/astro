@@ -1,0 +1,46 @@
+---
+import { lidar } from '../../data/surveys';
+
+// Static illustrative scan. No survey data or interactive viewer is loaded.
+const profile = [
+  [55, 232], [98, 205], [141, 182], [189, 169], [222, 145], [248, 116],
+  [284, 100], [316, 83], [356, 106], [398, 132], [449, 158], [507, 179], [568, 208],
+];
+---
+
+<div class="lidar">
+  <svg viewBox="0 0 640 360" role="img" aria-label="Illustration of a lidar point cloud">
+    {profile.map(([x, y], i) => (
+      <g transform={'translate(' + x + ' ' + y + ')'}>
+        <circle r={i >= 4 && i <= 7 ? 3 : 2} fill={i >= 4 && i <= 7 ? 'var(--amber)' : 'var(--point-light)'} />
+        <circle cx="13" cy={40 + (i % 3) * 14} r="2" fill="var(--point-blue)" />
+        <circle cx="-12" cy={64 + (i % 4) * 16} r="1.6" fill="var(--point-light)" />
+      </g>
+    ))}
+  </svg>
+  <div>
+    <h3>See the site before you build on it</h3>
+    <p>Lidar and drone capture turn a site visit into a measurable 3D model your engineers can use.</p>
+    <a class="text-link" href={lidar.href}>Explore Lidar Scanning <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<style>
+  .lidar {
+    margin-top: var(--space-14);
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
+  }
+  svg {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: var(--radius-card);
+    background: var(--navy);
+  }
+  h3 { font-size: 1.625rem; font-weight: 600; }
+  p { color: var(--muted); margin: var(--space-3) 0 1.125rem; }
+  @media (width > 760px) {
+    .lidar { grid-template-columns: 2fr 1fr; }
+  }
+</style>
